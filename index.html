@@ -354,8 +354,9 @@ function buildWorld(){
   // lighthouse
   const Lx=LIGHT.x,Lz=LIGHT.z;sp(g,Lx,.1,Lz,2.6,'#c8c2d8',1,.35,1,8,5);circ(Lx,Lz,2.1);
   for(let i=0;i<6;i++)cy(g,Lx,.6+i*1.4,Lz,1.45-(i+1)*.08,1.45-i*.08,1.4,12,i%2?'#ff9fbf':'#ffffff');
-  cy(g,Lx,9,Lz,1.4,1.4,.18,12,'#5a4a8a');cy(g,Lx,9.18,Lz,.95,.95,1.4,10,'#cdefff');g.add(CYL(0,1.2,1,10),'#ff7eb6',m4.T(Lx,10.58,Lz));sp(g,Lx,11.65,Lz,.15,'#ffd94a');
-  for(let i=0;i<16;i++){const a=i/16*Math.PI*2;bx(g,Lx+Math.cos(a)*1.35,9.18,Lz+Math.sin(a)*1.35,.06,.5,.06,'#5a4a8a',0,0)}
+  cy(g,Lx,8.6,Lz,1.45,1.0,.4,12,'#ff9fbf');cy(g,Lx,9,Lz,2.3,2.3,.2,18,'#5a4a8a');bx(g,Lx,9.2,Lz+.92,.5,1.05,.08,'#7a4f8a');sp(g,Lx+.15,9.7,Lz+.97,.04,'#ffd94a');cy(g,Lx,9.18,Lz,.95,.95,1.4,10,'#cdefff');g.add(CYL(0,1.2,1,10),'#ff7eb6',m4.T(Lx,10.58,Lz));sp(g,Lx,11.65,Lz,.15,'#ffd94a');
+  for(let i=0;i<28;i++){const a=i/28*Math.PI*2;bx(g,Lx+Math.cos(a)*2.2,9.2,Lz+Math.sin(a)*2.2,.07,.7,.07,'#5a4a8a',0,0);g.add(BOX(.52,.08,.1),'#ff9fbf',M(m4.T(Lx+Math.cos(a+.112)*2.19,9.9,Lz+Math.sin(a+.112)*2.19),m4.RY(-(a+.112)+Math.PI/2)),0)}
+  cy(g,Lx+1.75,9.2,Lz,.05,.05,.8,5,'#5a4a8a');for(const dz of[-.09,.09])g.add(CYL(.06,.07,.32,8),'#ffd94a',M(m4.T(Lx+1.6,10.05,Lz+dz),m4.RZ(-Math.PI/2)));
   bx(g,Lx,.6,Lz+1.38,1,1.8,.16,'#7a4f8a');sp(g,Lx+.3,1.4,Lz+1.48,.06,'#ffd94a');
   for(const y of[3.4,6.2])bx(g,Lx,y,Lz+1.3,.6,.7,.1,'#bfe8ff',0,0);
   // forest (expanded west)
@@ -529,6 +530,7 @@ const DECOR={
   cauldron:{n:'Bubbling Cauldron',e:'🫕',r:.5,t:1,b:g=>{cy(g,0,0,0,.5,.4,.65,10,'#3a3346');cy(g,0,.6,0,.44,.44,.06,10,'#8af58a');for(const [x,z] of[[.15,.1],[-.1,-.12],[0,.2]])sp(g,x,.7,z,.07,'#c8ffb0');for(const a of[0,2.1,4.2])bx(g,Math.cos(a)*.38,0,Math.sin(a)*.38,.08,.15,.08,'#3a3346')}},
   crystal_ball:{n:'Crystal Ball',e:'🔮',r:.3,t:1,b:g=>{cy(g,0,0,0,.25,.3,.15,8,'#5a4a8a');cy(g,0,.15,0,.12,.2,.25,8,'#ffd94a');sp(g,0,.65,0,.3,'#c9a2ff',1,1,1,10,7);sp(g,.1,.75,.2,.06,'#ffffff')}},
   carousel_horse:{n:'Carousel Horse',e:'🎠',r:.45,t:1,b:g=>{cy(g,0,0,0,.35,.4,.12,10,'#ffd94a');cy(g,0,0,0,.04,.04,2,6,'#ffd94a');sp(g,0,1,0,.28,'#ffffff',.8,.75,1.35);g.add(BOX(.18,.36,.2),'#ffffff',M(m4.T(0,1.25,.3),m4.RX(-.4)));sp(g,0,1.42,.42,.16,'#ffffff');for(let i=0;i<4;i++)sp(g,0,1.4-i*.08,.25-i*.08,.07,'#ff9fc8');for(const [a,b] of[[.12,.25],[-.12,.25],[.12,-.25],[-.12,-.25]])g.add(BOX(.07,.4,.07),'#ffffff',M(m4.T(a,.72,b),m4.RX(b>0?-.6:.5)));bx(g,0,1.05,0,.32,.06,.3,'#7fc8ff',0,0)}},
+  minilh:{n:'Mini Lighthouse',e:'🗼',r:.35,t:1,b:g=>{sp(g,0,.05,0,.38,'#c8c2d8',1,.4,1,7,4);for(let i=0;i<4;i++)cy(g,0,.12+i*.22,0,.24-(i+1)*.02,.24-i*.02,.22,10,i%2?'#ff9fbf':'#ffffff');cy(g,0,1,0,.17,.17,.18,10,'#fff3a0');g.add(CYL(0,.22,.18,10),'#ff7eb6',m4.T(0,1.18,0));sp(g,0,1.38,0,.04,'#ffd94a')}},
   vanity:{n:'Mermaid Vanity',e:'🧜',r:.7,t:1,b:g=>{bx(g,0,0,0,1.3,.75,.55,'#7fe0d4');bx(g,0,.75,0,1.4,.08,.62,'#ffffff');for(const s of[-1,1])sp(g,s*.4,.38,.29,.05,'#ffd1e6');g.add(CYL(0,.8,.18,9),'#ffc6de',M(m4.T(0,1.4,-.2),m4.RX(Math.PI/2),m4.S(1,1,.6)));g.add(CYL(0,.62,.2,9),'#d8f6ff',M(m4.T(0,1.4,-.17),m4.RX(Math.PI/2),m4.S(1,1,.6)));for(let i=0;i<5;i++)sp(g,-.5+i*.25,1.95-Math.abs(i-2)*.12,-.2,.06,'#ffffff');cy(g,0,0,.75,.24,.24,.42,10,'#ff9fc8');sp(g,.35,.88,.1,.08,'#b7f0ff')}},
 };
 
@@ -645,7 +647,8 @@ SCN.lamproom=mkScene('lamproom','🗼 Lamp Room',8,8,g=>{
   cy(g,0,0,-1.2,.9,1,.6,10,'#5a4a8a');cy(g,0,.6,-1.2,.75,.75,1.4,12,'#e8f8ff');cy(g,0,2,-1.2,.8,.8,.12,12,'#5a4a8a');
   cy(g,-2.6,0,-2.6,.85,.85,.04,10,'#3a3346');circ(-2.6,-2.6,.2);
   cy(g,2.6,0,1.8,.05,.05,1.1,4,'#5a4a8a');g.add(CYL(.12,.18,1.1,8),'#ffd94a',M(m4.T(2.6,1.15,1.8),m4.RX(Math.PI/2.6),m4.RZ(-.6)));circ(2.6,1.8,.35);circ(0,-1.2,1);
-  return{spots:[{id:'lamp',x:0,z:.2,e:'💡',l:'Lamp'},{id:'scope',x:2.1,z:1.1,e:'🔭',l:'Look'},{id:'down',x:-1.7,z:-1.7,e:'🪜',l:'Down'}],noExit:true}});
+  bx(g,1.8,0,-4.0,1,2.1,.14,'#7a4f8a');sp(g,2.15,1,-3.9,.06,'#ffd94a');bx(g,1.8,2.1,-3.98,1.2,.14,.18,'#ff9fbf');
+  return{spots:[{id:'balcony',x:1.8,z:-3.2,e:'🚪',l:'Outside'},{id:'lamp',x:0,z:.2,e:'💡',l:'Lamp'},{id:'scope',x:2.1,z:1.1,e:'🔭',l:'Look'},{id:'down',x:-1.7,z:-1.7,e:'🪜',l:'Down'}],noExit:true}});
 
 /* ================= carnival ================= */
 const CARN={w:40,d:34,ferris:{x:9,z:-11,y:7.2,r:6},carousel:{x:-8,z:-1,r:3.4}};
@@ -731,7 +734,7 @@ const LESSONS={
   town:{t:'🗺️ Our Town',p:["Main Street has your house, the Café, Stitch's Shop, the School and Cozy Corner, the furniture store. 🏠","Go left past the Pond and you reach the big Forest. A friendly witch lives deep inside! 🌲🧙","Go right to the Beach. There's a lighthouse, and you can swim in the sea! 🏖️🏊","Wild berries grow back in the forest and shells wash up on the beach. Sell them for 🪙 coins!"]},
   buddies:{t:'🦄 Buddies',p:["Every kid in Sprinkle Hollow has a buddy! Buddies can be unicorns, dogs, cats or dinos. 🐶🐱🦖","Buddies love pets and treats. Buy a treat and share it from your bag 🎒.","Unicorn buddies leave sparkles wherever they walk! ✨ And every buddy loves to swim!"]},
   people:{t:'📸 The People',p:["Pip bakes at the Café. Stitch sews clothes. Oakley builds furniture. Ms. Maple teaches here. 🧁👗🪑📖","Grandpa Reed loves his ducklings. Mayor Clover takes care of the Rainbow Gate. 🦆🌈","Juni, Milo, Rosie and Theo love the playground. Some people say a mermaid sings near the beach... 🧜"]},
-  log:{t:"📓 Keeper's Logbook",p:["Day 1: The lamp keeps the boats safe and the mermaids happy. 💡","Day 2: From the telescope at the top, I saw a tiny island far out to sea. I wonder what's there... 🏝️"]},
+  log:{t:"📓 Keeper's Logbook",p:["Day 1: The lamp keeps the boats safe and the mermaids happy. 💡","Day 2: From the telescope at the top, I saw a tiny island far out to sea. I wonder what's there... 🏝️","Day 3: The best view in town is from the balcony at the very top. I left a little gift up there for whoever climbs all the way! 🎁"]},
   spellbook:{t:"📖 Hazel's Spellbook",p:["Glow Mushrooms: they grow in dark, quiet corners of the forest. They make potions sparkle! 🍄","Sleepy Tea: chamomile, a pinch of stardust, and one big yawn. 🍵","Moon Potion: only for very special friends... 🌙"]},
 };
 
@@ -829,7 +832,11 @@ const SAVE='sprinkle_v2';
 function fixState(){for(const k in DEF)if(S[k]===undefined)S[k]=JSON.parse(JSON.stringify(DEF[k]));if(!S.style)S.style=S.body==='girl'?'dress':'tee';for(const s of['tee','dress'])if(!S.styles.includes(s))S.styles.push(s)}
 function save(){try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}}
 function load(){try{const s=localStorage.getItem(SAVE);if(s){S=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(s));fixState();return true}}catch(e){}return false}
-const P={x:-24,z:-3.6,yaw:0,phase:0,amp:0,jy:0,jv:0,swim:false};
+const P={x:-24,z:-3.6,yaw:0,phase:0,amp:0,jy:0,jv:0,swim:false,perch:false};
+const PERCH_Y=9.2,PERCH_SPOTS=[{id:'perch_in',x:LIGHT.x,z:LIGHT.z+1.45,e:'🚪',l:'Go in'},{id:'view',x:LIGHT.x+1.55,z:LIGHT.z,e:'🔭',l:'View'}],MINILH={x:LIGHT.x,z:LIGHT.z-1.6};
+let panoT=0,panoA=0,perchA=0;
+function perchDir(){return[Math.sin(perchA),Math.cos(perchA)]}
+function perchClamp(o,r0=1.3,r1=1.92){let dx=o.x-LIGHT.x,dz=o.z-LIGHT.z,d=Math.hypot(dx,dz)||1e-3;const c=clamp(d,r0,r1);o.x=LIGHT.x+dx/d*c;o.z=LIGHT.z+dz/d*c}
 const B={x:-22.6,z:-3.2,yaw:0,phase:0,amp:0,vy:0,y:0,happy:0,swim:false};
 let playerParts=null,buddyMesh=null,mode='title',SC=null,held=null;
 function rebuildPlayer(){freeParts(playerParts);playerParts=humanParts({body:S.body,hair:S.hair,hairCol:PAL.hair[S.hairCol],skin:PAL.skin[S.skin],outfit:PAL.outfit[S.outfit]||PAL.outfit[0],style:S.style,hat:S.hat==='none'?null:S.hat});
@@ -986,9 +993,11 @@ function enterScene(id,from,spawn){if(fadeT>0)return;sfx.door();fade(()=>{const 
   if(spawn){P.x=spawn.x;P.z=spawn.z;P.yaw=spawn.yaw||0}
   else if(id==='town'){const d=SCN[prev].exit;P.x=d.x;P.z=d.z+.6;P.yaw=0}
   else{P.x=0;P.z=SC.d/2-1.1;P.yaw=Math.PI}
-  P.jy=P.jv=0;B.x=P.x+.9;B.z=P.z+.3;cam.snap=true;updHud();toast(id==='town'?'🌈 Sprinkle Hollow':SC.name)})}
+  P.perch=!!(spawn&&spawn.perch);if(P.perch)perchA=Math.atan2(spawn.x-LIGHT.x,spawn.z-LIGHT.z);panoT=0;P.jy=P.jv=0;B.x=P.x+.9;B.z=P.z+.3;if(P.perch){perchClamp(B);toast('🗼 The top of the lighthouse!')}cam.snap=true;updHud();if(P.perch)return;toast(id==='town'?'🌈 Sprinkle Hollow':SC.name)})}
 function actionTarget(){
   if(held)return{k:'place'};
+  if(panoT>0)return{k:'stop'};
+  if(P.perch){for(const s of PERCH_SPOTS)if(Math.hypot(s.x-P.x,s.z-P.z)<1.05)return{k:'spot',s};return{k:'pet'}}
   let best=null,bd=9;for(const n of NPCS){if(!npcVisible(n))continue;if(n.kid&&!S.found[n.id])continue;const p=npcPos(n),d=Math.hypot(p[0]-P.x,p[1]-P.z);if(d<(n.range||2.5)&&d<bd){bd=d;best=n}}
   if(best)return{k:'talk',n:best};
   for(const s of SC.spots)if(Math.hypot(s.x-P.x,s.z-P.z)<(s.id==='mirror'?1.1:1.6))return{k:'spot',s};
@@ -996,13 +1005,14 @@ function actionTarget(){
   if(SC.id==='house'){let bi=-1,bd2=9;S.home.forEach((h,i)=>{const d=Math.hypot(h.x-P.x,h.z-P.z)-Math.max(DECOR[h.id].r,.4);if(d<.9&&d<bd2){bd2=d;bi=i}});if(bi>=0)return{k:'furn',i:bi}}
   return{k:'pet'};
 }
-const ACTL={talk:['💬','Talk'],door:['🚪','Go in'],pet:['💖','Pet'],place:['✅','Place'],furn:['✋','Use'],spot:['👀','Look']};
+const ACTL={stop:['✋','Stop'],talk:['💬','Talk'],door:['🚪','Go in'],pet:['💖','Pet'],place:['✅','Place'],furn:['✋','Use'],spot:['👀','Look']};
 function doAction(){if(dlgOpen||mode!=='play'||fadeT>0)return;if(panelOpen())return closePanels();const t=actionTarget();
   if(t.k==='talk')talk(t.n);
   else if(t.k==='door')enterScene(t.d.scene);
   else if(t.k==='place')placeHeld();
   else if(t.k==='furn')furnitureMenu(t.i);
   else if(t.k==='spot')useSpot(t.s);
+  else if(t.k==='stop')panoT=0;
   else{B.vy=4.2;B.happy=1.2;hearts(B.x,.9+B.y,B.z);sfx.pet()}
 }
 function firstTime(key,xp,why){if(S.rides[key])return;S.rides[key]=1;giveXP(xp,why)}
@@ -1011,9 +1021,12 @@ function useSpot(s){const id=s.id;
   if(LESSONS[id])return readLesson(id,0);
   if(id==='up')return enterScene('lamproom',null,{x:-1.3,z:-.6,yaw:Math.PI*.7});
   if(id==='down')return enterScene('lighthouse',null,{x:1.2,z:-.3,yaw:0});
+  if(id==='balcony')return enterScene('town',null,{x:LIGHT.x,z:LIGHT.z+1.7,yaw:0,perch:true});
+  if(id==='perch_in')return enterScene('lamproom',null,{x:1.8,z:-2.5,yaw:0});
+  if(id==='view'){panoT=16;panoA=-Math.PI*.5;sfx.chime();toast('👀 Look! You can see all of Sprinkle Hollow!');firstTime('view',10,'Best view in town!');return}
   if(id==='lamp'){if(S.flags.lamp)return say('💡 The Lamp','The lamp is shining bright! Boats and mermaids can find their way home. ✨');
     return say('💡 The Lamp','The big lighthouse lamp is dark. Want to light it?',[{t:'Light it! ✨',f:()=>{S.flags.lamp=1;save();sfx.fan();burst(0,2,-1.2,40,[hex('#fff3a0'),hex('#ffffff'),hex('#ffd94a')],4,1.4);banner('The lighthouse shines!','💡✨💡');firstTime('lamp',10,'You lit the lighthouse!')}},{t:'Not now',alt:true}])}
-  if(id==='scope'){firstTime('scope',5,'What a view!');return say('🔭 Telescope',S.flags.chest?"You can see the whole sea! The little island looks so peaceful. 🏝️":"Far, far out to the east you see a tiny island with two palm trees... Is something shiny there? 🏝️✨")}
+  if(id==='scope'){firstTime('scope',5,'What a view!');return say('🔭 Telescope',S.flags.chest?"You can see the whole sea! The little island looks so peaceful. 🏝️":"Far, far out to the east you see a tiny island with two palm trees... Is something shiny there? 🏝️✨ (Psst: there's a door to the balcony!)")}
   if(id==='chest'){if(S.flags.chest)return say('🧰 Treasure Chest','The chest is empty now. Just sand and one tiny crab! 🦀');
     S.flags.chest=1;S.inv.vanity=(S.inv.vanity||0)+1;save();sfx.fan();burst(s.x,1,s.z-1,50,RAINBOW,4,1.6);banner('You found treasure!','🧜 A Mermaid Vanity! 🧜');giveXP(30,'Secret island!',25);
     return setTimeout(()=>say('🧰 Treasure Chest','Inside is a beautiful Mermaid Vanity, with a shell mirror and pearls! It is in your bag. Put it in your house! 🧜✨'),900)}
@@ -1182,10 +1195,12 @@ function update(dt){
   let mx=0,mz=0;
   if(mode==='play'&&!dlgOpen&&!panelOpen()&&fadeT<=0){mx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joy.dx;mz=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0)+joy.dy}
   const ml=Math.hypot(mx,mz);if(ml>1){mx/=ml;mz/=ml}
-  const g0=groundAt(P.x,P.z);P.swim=SC.id==='town'&&WY-g0>.8;
-  const spd=(P.swim?3.8:SC.outdoor?6.2:4.2)*Math.min(1,ml);
+  const g0=P.perch?PERCH_Y:groundAt(P.x,P.z);P.swim=!P.perch&&SC.id==='town'&&WY-g0>.8;
+  const spd=(P.perch?3:P.swim?3.8:SC.outdoor?6.2:4.2)*Math.min(1,ml);
+  if(P.perch&&ml>.08){const d=perchDir(),rx=-d[1],rz=d[0];const vx=(mx*rx-mz*d[0]),vz=(mx*rz-mz*d[1]);const vl=Math.hypot(vx,vz)||1;mx=vx/vl*Math.min(1,ml);mz=vz/vl*Math.min(1,ml)}
+  if(P.perch){const ta=Math.atan2(P.x-LIGHT.x,P.z-LIGHT.z);let dd=ta-perchA;dd=Math.atan2(Math.sin(dd),Math.cos(dd));perchA+=dd*Math.min(1,dt*2.5)}
   if(ml>.08){P.x+=mx/Math.max(ml,1e-3)*spd*dt;P.z+=mz/Math.max(ml,1e-3)*spd*dt;const ty=Math.atan2(mx,mz);let d=ty-P.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));P.yaw+=d*Math.min(1,dt*12)}
-  resolve(P,.42);
+  if(P.perch)perchClamp(P);else resolve(P,.42);
   P.jv-=22*dt;P.jy+=P.jv*dt;if(P.jy<=0){P.jy=0;P.jv=0}if(P.swim){P.jy=0;P.jv=0}
   P.amp=lerp(P.amp,ml>.08?Math.min(1,ml):0,dt*10);P.phase+=dt*11*Math.max(.2,P.amp);
   if(P.swim&&ml>.1){rippleT-=dt;if(rippleT<=0){rippleT=.3;ripples.push({x:P.x,z:P.z,t:0})}}
@@ -1201,10 +1216,12 @@ function update(dt){
     if(d>6){B.x=bx;B.z=bz}
     if(d>.25){const s=Math.min(d*3.2,8.5);B.x+=dx/d*s*dt;B.z+=dz/d*s*dt;let ty=Math.atan2(dx,dz),dd=Math.atan2(Math.sin(ty-B.yaw),Math.cos(ty-B.yaw));B.yaw+=dd*Math.min(1,dt*8);B.amp=lerp(B.amp,Math.min(1,s/4),dt*8)}else{B.amp=lerp(B.amp,0,dt*6);
       let ty=Math.atan2(P.x-B.x,P.z-B.z),dd=Math.atan2(Math.sin(ty-B.yaw),Math.cos(ty-B.yaw));B.yaw+=dd*Math.min(1,dt*3)}
-    resolve(B,.3);
+    if(P.perch)perchClamp(B);else resolve(B,.3);
     if(S.buddy==='unicorn'&&B.amp>.3&&!B.swim&&rnd()<dt*8)parts.push({x:B.x,y:.4+rnd()*.4,z:B.z,vx:0,vy:.3,vz:0,life:.8,max:.8,c:RAINBOW[Math.floor(rnd()*6)],s:.5,g:0})}
   else{B.amp=lerp(B.amp,0,dt*6);B.yaw=-.5+Math.sin(T*.8)*.3;if(mode==='create'&&rnd()<dt*.5)B.vy=3}
-  B.swim=SC.id==='town'&&WY-groundAt(B.x,B.z)>.45;
+  B.swim=!P.perch&&SC.id==='town'&&WY-groundAt(B.x,B.z)>.45;
+  if(panoT>0){panoT-=dt;panoA+=dt*.4}
+  if(P.perch&&mode==='play'&&!S.flags.minilh&&Math.hypot(P.x-MINILH.x,P.z-MINILH.z)<1){S.flags.minilh=1;S.inv.minilh=(S.inv.minilh||0)+1;save();sfx.fan();burst(MINILH.x,PERCH_Y+.8,MINILH.z,40,RAINBOW,3.5,1.4);banner('You found a treasure!','🗼 A Mini Lighthouse for your house! 🗼');giveXP(15,'Lighthouse treasure!',10)}
   B.vy-=14*dt;B.y+=B.vy*dt;if(B.y<0||B.swim){B.y=0;B.vy=0}B.phase+=dt*12*Math.max(.15,B.amp);B.happy=Math.max(0,B.happy-dt);
   // npcs
   for(const n of NPCS){n.phase+=dt*2;if(!npcVisible(n))continue;const p=npcPos(n),d=Math.hypot(P.x-p[0],P.z-p[1]);
@@ -1212,7 +1229,7 @@ function update(dt){
     if(hiding&&mode==='play'&&d<2.2&&!dlgOpen){S.found[n.id]=1;save();sfx.found();burst(p[0],1.2,p[1],24,RAINBOW,3,1.1);const k=have('hide');
       say(n.name,`You found me! 😄 ${k>=3?'That\'s everyone! Go tell Juni!':`That's ${k} of 3!`} I'll meet you at the playground! 🛝`)}}
   // pickups
-  if(mode==='play'&&SC.outdoor){
+  if(mode==='play'&&SC.outdoor&&!P.perch){
     for(const q in ITEMS_POS){if((ITEM_SCENE[q]||'town')!==SC.id||S.q[q]!=='active')continue;ITEMS_POS[q].forEach((p,i)=>{if(S.got[q+i])return;if(Math.hypot(P.x-p[0],P.z-p[1])<1.4||(Math.hypot(B.x-p[0],B.z-p[1])<.9)){S.got[q+i]=1;save();const Q=QUESTS[q],k=have(q);
       sfx.chime();burst(p[0],.5,p[1],16,RAINBOW,2.5,1);toast(k>=Q.need?`${Q.icon} All ${Q.need}! Go back to ${NPCS.find(n=>n.id===Q.giver).name}!`:`${Q.icon} ${Q.need>1?`${k} of ${Q.need} ${Q.items}`:`Found the ${Q.item}!`}`)}})}
     if(SC.id==='town'){
@@ -1227,14 +1244,16 @@ function update(dt){
   let eye,tgt;const asp=innerWidth/innerHeight;
   if(mode==='title'){const a=T*.05;tgt=[-4,0,2];eye=[-4+Math.sin(a)*30,17,2+Math.cos(a)*30];cam.snap=true}
   else if(mode==='create'){const cx=(P.x+B.x)/2,d=Math.max(6,4.6/(.64*asp));tgt=[cx,.9-.18*d,P.z];eye=[cx,1.2+.12*d,P.z+d]}
+  else if(panoT>0){eye=[LIGHT.x+Math.sin(panoA)*2.6,12.4,LIGHT.z+Math.cos(panoA)*2.6];tgt=[LIGHT.x+Math.sin(panoA)*32,0,LIGHT.z+Math.cos(panoA)*32]}
+  else if(P.perch){const d=perchDir(),k=asp<1?1.25:1;eye=[LIGHT.x-d[0]*2.2*k,PERCH_Y+4.6*k,LIGHT.z-d[1]*2.2*k];tgt=[P.x+d[0]*9,PERCH_Y-2.5,P.z+d[1]*9]}
   else if(SC.outdoor){const k=asp<1?lerp(1.45,1,asp):1,py=P.swim?-.3:Math.max(0,g0);tgt=[P.x,.8+py,P.z];eye=[P.x,.8+py+9.6*k,P.z+12.6*k]}
   else{const k=asp<1?lerp(1.5,1,asp):1,fx=clamp(P.x,-SC.w/2+2.5,SC.w/2-2.5)*(asp<1?.85:.45);tgt=[fx,.4,(P.z-.6)*.4];eye=[fx,7.8*k,SC.d/2+6.4*k]}
-  const k=cam.snap?1:Math.min(1,dt*4);cam.snap=false;
+  const k=cam.snap?1:Math.min(1,dt*(panoT>0?2:4));cam.snap=false;
   cam.x=lerp(cam.x,eye[0],k);cam.y=lerp(cam.y,eye[1],k);cam.z=lerp(cam.z,eye[2],k);cam.tx=lerp(cam.tx,tgt[0],k);cam.ty=lerp(cam.ty,tgt[1],k);cam.tz=lerp(cam.tz,tgt[2],k);
 }
 function behindBuilding(){if(SC.id!=='town')return false;for(const k in BUILD){const b=BUILD[k];if(P.z<FRONT-b.d+.5&&P.z>FRONT-b.d-9&&Math.abs(P.x-b.x)<b.w/2+1.5)return true}
   if(P.z<COTTAGE.z-1&&P.z>COTTAGE.z-9&&Math.abs(P.x-COTTAGE.x)<4.5)return true;if(P.z<LIGHT.z-1&&P.z>LIGHT.z-8&&Math.abs(P.x-LIGHT.x)<2.5)return true;return false}
-function playerY(){return P.swim?WY-1.02:Math.max(groundAt(P.x,P.z),SC.id==='town'?-5:0)}
+function playerY(){if(P.perch)return PERCH_Y;return P.swim?WY-1.02:Math.max(groundAt(P.x,P.z),SC.id==='town'?-5:0)}
 function render(){
   gl.clearColor(FOG[0],FOG[1],FOG[2],1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   const eye=[cam.x,cam.y,cam.z];VP=m4.mul(m4.persp(mode==='create'?.62:(innerWidth<innerHeight?.9:.66),cv.width/cv.height,.3,190),m4.lookAt(eye,[cam.tx,cam.ty,cam.tz],[0,1,0]));
@@ -1247,7 +1266,7 @@ function render(){
     if(mode!=='play'||hiding)continue;const at=attention(n.id);const mk=at==='new'?STAR:at==='ready'?BANG:null;
     if(mk)draw(mk,M(m4.T(p[0],(n.y||0)+2.55*sc+(n.id==='mayor'||n.id==='hazel'?.45:0)+Math.sin(T*3)*.1,p[1]),m4.RY(T*2)),WHITE,1,.35)}
   if(playerParts){const py=playerY();drawHuman(playerParts,P.x,py+P.jy,P.z,P.yaw,P.phase,P.amp,1,0,P.swim);if(!P.swim&&py>=-.05)shadows.push([P.x,P.z,.5*Math.max(.4,1-P.jy*.4),py]);
-    const by=B.swim?WY-.5:Math.max(groundAt(B.x,B.z),town?-5:0);drawBuddy(buddyMesh,B.x,by,B.z,B.yaw,B.phase,B.amp,B.y,B.happy>0?Math.sin(B.happy*14)*.25:0);if(!B.swim&&by>=-.05)shadows.push([B.x,B.z,.42,by])}
+    const by=P.perch?PERCH_Y:B.swim?WY-.5:Math.max(groundAt(B.x,B.z),town?-5:0);drawBuddy(buddyMesh,B.x,by,B.z,B.yaw,B.phase,B.amp,B.y,B.happy>0?Math.sin(B.happy*14)*.25:0);if(!B.swim&&by>=-.05)shadows.push([B.x,B.z,.42,by])}
   if(playerParts&&mode==='play'&&behindBuilding()){gl.depthFunc(gl.GREATER);gl.enable(gl.BLEND);gl.depthMask(false);
     window.__xr=true;drawHuman(playerParts,P.x,playerY()+P.jy,P.z,P.yaw,P.phase,P.amp);window.__xr=false;gl.depthMask(true);gl.disable(gl.BLEND);gl.depthFunc(gl.LESS)}
   if(mode==='play'&&SC.outdoor){
@@ -1261,7 +1280,8 @@ function render(){
     const ma=T*.25;draw(MAMA,M(m4.T(POND.x+Math.cos(ma)*2.6,.08,POND.z+Math.sin(ma)*2.6),m4.RY(-ma)));
     if(S.q.duck==='done')for(let i=0;i<3;i++){const a=ma-.35-i*.28;draw(ITEM_MESH.duck,M(m4.T(POND.x+Math.cos(a)*2.6,.08+Math.abs(Math.sin(T*4+i))*.03,POND.z+Math.sin(a)*2.6),m4.RY(-a)))}
     draw(CHEST,m4.T(ISLAND.x,.15,ISLAND.z+.5));draw(LID,M(m4.T(ISLAND.x,.7,ISLAND.z+.15),m4.RX(S.flags.chest?-1.9:0),m4.RY(Math.PI)));
-    if(S.flags.lamp)draw(GLOW,m4.T(LIGHT.x,9.9,LIGHT.z),WHITE,1,.9)}
+    if(S.flags.lamp)draw(GLOW,m4.T(LIGHT.x,9.9,LIGHT.z),WHITE,1,.9);
+    if(!S.flags.minilh){draw(DMESH.minilh,M(m4.T(MINILH.x,PERCH_Y+Math.sin(T*2)*.06,MINILH.z),m4.RY(T*1.2),m4.S(.75)),WHITE,1,.25);if(rnd()<.06)parts.push({x:MINILH.x+(rnd()-.5)*.6,y:PERCH_Y+.5,z:MINILH.z+(rnd()-.5)*.6,vx:0,vy:.8,vz:0,life:.8,max:.8,c:RAINBOW[Math.floor(rnd()*6)],s:.6,g:0})}}
   if(SC.id==='carnival'){const F=CARN.ferris,a0=T*.22;draw(FWHEEL,M(m4.T(F.x,F.y,F.z),m4.RZ(a0)));
     for(let i=0;i<8;i++){const a=a0+i/8*Math.PI*2;draw(GONDOLA,m4.T(F.x+Math.cos(a)*F.r,F.y+Math.sin(a)*F.r,F.z),[[1,1,1],[.8,.95,1.1],[1.1,1.05,.7],[.85,1.1,.9]][i%4])}
     const Cc=CARN.carousel,spin=S.q.notes==='done',rot=spin?T*.6:0;draw(CAROUSEL,M(m4.T(Cc.x,0,Cc.z),m4.RY(rot)));
@@ -1276,7 +1296,7 @@ function render(){
   for(const p of parts){const s=p.s*Math.min(1,p.life/p.max*1.5);draw(SPARK,M(m4.T(p.x,p.y,p.z),m4.RY(T*4),m4.S(s)),p.c,Math.min(1,p.life/p.max*2),.9)}
   gl.depthMask(true);gl.disable(gl.BLEND);
   for(const sc in labEls){const show=mode==='play'&&SC.id===sc;LABELS[sc].forEach((p,i)=>{const e=labEls[sc][i];if(!show){if(e.style.opacity!=='0')e.style.opacity=0;return}
-    const d=Math.hypot(p[1]-P.x,p[3]-P.z),range=p[0].startsWith('🏝️')?14:p[0].startsWith('🗼')?32:24;const s=d<range?project([p[1],p[2],p[3]]):null;
+    const d=Math.hypot(p[1]-P.x,p[3]-P.z),range=panoT>0?95:P.perch?40:p[0].startsWith('🏝️')?14:p[0].startsWith('🗼')?32:24;const s=d<range?project([p[1],p[2],p[3]]):null;
     if(!s){e.style.opacity=0;return}let txt=p[0];if(p[4]&&NPCS.some(n=>n.scene===p[4]&&attention(n.id)))txt+=' ⭐';if(e.textContent!==txt)e.textContent=txt;
     e.style.opacity=clamp((range-d)/5,0,1);e.style.left=s[0]+'px';e.style.top=s[1]+'px'})}
 }
